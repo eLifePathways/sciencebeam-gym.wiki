@@ -18,7 +18,7 @@ That is problem is typically referred to as 'semantic segmentation' (or sometime
 
 ## Training Data
 
-So far we have used the `PMC_sample_1943` dataset, containing a manuscript for 1943 different journals. A copy is available from the [GROBID End-to-end evaluation](https://grobid.readthedocs.io/en/latest/End-to-end-evaluation/).
+So far we have used the `PMC_sample_1943` dataset, containing one manuscript for each of the 1943 different journals in the dataset. A copy is available from the [GROBID End-to-end evaluation](https://grobid.readthedocs.io/en/latest/End-to-end-evaluation/).
 
 We have trained the model on about 600 of those manuscripts and tested the model on other manuscripts of the same dataset.
 
