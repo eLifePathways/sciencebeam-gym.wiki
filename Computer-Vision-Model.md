@@ -2,23 +2,16 @@
 
 The following section describe the computer vision model and current results in more detail.
 
-## Training Data
-
-For the computer vision task, we've prepared an image of the PDF page, as well as the annotated areas.
-
-![Example Input](images/example-input.png)
-![Annotated Areas](images/annotated-areas.png)
-
-Each colour corresponds to a different label. For example blue is the label colour for the manuscript title.
-
 ## Problem Description
 
 For the computer vision task, we've prepared an image of the PDF page, as well as the annotated areas.
 
 From the input (image of PDF page):
+
 ![Example Input](images/example-input.png)
 
 We expect the model to learn the 'annotated' image:
+
 ![Annotated Areas](images/annotated-areas.png)
 
 That is problem is typically referred to as 'semantic segmentation' (or sometimes just [image segmentation](https://en.wikipedia.org/wiki/Image_segmentation)).
