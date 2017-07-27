@@ -1,6 +1,6 @@
 ## Overview
 
-The following section describe the computer vision model and current results in more detail.
+The following sections describe the computer vision model and current results in more detail.
 
 ## Problem Description
 
@@ -72,7 +72,7 @@ The model requires further adjustement to work better with the separate channels
 
 We also need to measure the model quantitatively.
 
-# Similar Work
+## Similar Work
 
 [SegAN: Adversarial Network with Multi-scale $L_1$ Loss for Medical Image Segmentation](https://arxiv.org/abs/1706.01805) paper which uses a similar approach. It appears to be using separate discriminators (which may not scale so well). Instead we may want to share weights.
 
