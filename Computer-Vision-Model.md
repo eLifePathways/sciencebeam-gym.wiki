@@ -68,7 +68,7 @@ Combining all the channels together gives us a general overview. This image isnâ
 
 ## Next Steps
 
-The model requires further adjustement to work better with the separate channels, as it is now a a pixel classification task.
+The model requires further adjustments to work better with the separate channels, as it is now a pixel classification task.
 
 We also need to measure the model quantitatively.
 
