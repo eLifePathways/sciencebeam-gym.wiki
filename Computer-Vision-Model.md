@@ -29,6 +29,7 @@ These are PDFs from publishers, i.e. been through production, so are more struct
 The model is currently based on the [pix2pix](https://phillipi.github.io/pix2pix/) model (and it's [TensorFlow Model](https://github.com/affinelayer/pix2pix-tensorflow)).
 
 Treating the annotation as a regular RGB image, we already get fairly good results on first samples:
+
 ![Training computer vision to predict PDF annotation using RGB images](images/results-rgb.png)
 
 Here, pink is used for ‘main paragraph’ (with preceding section header), whereas purple is used for ‘section paragraph’ (with preceding section header). The model works noticeably better for the first test sample.
