@@ -22,6 +22,8 @@ So far we have used the `PMC_sample_1943` dataset, containing one manuscript for
 
 We have trained the model on 900 of those manuscripts and tested the model on other manuscripts of the same dataset.
 
+For the purpose of this model we treated `section paragraphs` (with section title) and `main paragraphs` (without section title) the same.
+
 These are PDFs from publishers, i.e. been through production, so are more structured already than author versions. Good to start training model on these as well-structured and we have the publisher’s XML. Ultimately, for pipeline to be useful for converting author PDFs, such as on preprint server, into XML for text mining, we will need to continue to train the model on author-submitted PDFs. These have more variety in their structure, plus the accompanying metadata are more variable. First, we need a good model from the best data we have (publisher side).
 
 ## Current Model
@@ -30,11 +32,21 @@ The model is currently based on the [pix2pix](https://phillipi.github.io/pix2pix
 
 Treating the annotation as a regular RGB image, we already get fairly good results on first samples:
 
-![Training computer vision to predict PDF annotation using RGB images](images/results-rgb.png)
+![Training computer vision to predict PDF annotation using RGB images (example 1)](images/rgb/result_1000_0_0_summary_output.png)
 
-Here, pink is used for ‘main paragraph’ (with preceding section header), whereas purple is used for ‘section paragraph’ (with preceding section header). The model works noticeably better for the first test sample.
+![Training computer vision to predict PDF annotation using RGB images (example 2)](images/rgb/result_1000_0_1_summary_output.png)
 
-To find the manuscript title, we would look for the blue coloured area. One issue we might encounter is that the blue (and other colours) will be shaded and sometimes mix with other colours. 
+The model works noticeably better for the first test sample.
+
+To find the manuscript title, we would look for the blue coloured area.
+
+Since the colours do not match exactly, we are first finding the closest colour as illustrated for the first example.
+
+![Closest colours for RGB result (example 1)](images/rgb/result_1000_0_0_summary_most_likely.png)
+
+![Closest colours for RGB result (example 2)](images/rgb/result_1000_0_1_summary_most_likely.png)
+
+One issue we might encounter is that the blue (and other colours) will be shaded and sometimes mix with other colours.
 
 But while mixing red (abstract) and blue (manuscript title) would result in purple (paragraph), that relationship doesn’t make any sense for the annotation (abstract + manuscript title != paragraph) itself. 
 
@@ -49,23 +61,47 @@ The alternative is to use more channels, and assign each channel to a specific t
 
 The model itself is not limited to RGB but can also handle say 20 channels.
 
+Initially we selected the following layers to focus on:
+
+* `abstract`
+* `author`
+* `keywords`
+* `manuscript title`
+* `section paragraph`
+
+We also added another layer for `unknown` (or `none`) class. That will help us to find the highest probability, including the background.
+
 In preliminary tests comparing this multi-channel method against the RGB method, it is not clear which method is preferable. But using separate channels allows us to get probabilities out of the model.
 
-The multi-channel method has been able to learn the manuscript title block fairly well, here coloured in blue, for this first sample, but it is predicting a larger area than is accurate for the second sample.
+The multi-channel method has been able to learn the `manuscript title` block fairly well, here coloured in blue, for this first sample, but it is predicting a larger area than is accurate for the second sample.
 
-![Results for the 'manuscript title' channel](images/results-manuscript-title-channel.png)
+![Results for the 'manuscript title' channel (example 1)](images/separate-channels/result_1000_0_0_summary_3_manuscript_title.png)
 
-In the case of the ‘abstract’ channel, here identified with red, we can see that the multi-channel method still wrongly identifies the first paragraph in sample two as an abstract, as it did for the RGB method too. 
+![Results for the 'manuscript title' channel (example 2)](images/separate-channels/result_1000_0_1_summary_3_manuscript_title.png)
 
-![Results for the 'abstract' channel](images/results-abstract-channel.png)
+In the case of the `abstract` channel, here identified with red, we can see that the multi-channel method still wrongly identifies the first paragraph in sample two as an abstract, as it did for the RGB method too. 
 
-The ‘author’ channel also proves difficult. In this case, the RGB method was better than the multi-channel method. It may be that we need to use a higher resolution input image.
+![Results for the 'abstract' channel (example 1)](images/separate-channels/result_1000_0_0_summary_0_abstract.png)
 
-![Results for the 'author' channel](images/results-author-channel.png)
+![Results for the 'abstract' channel (example 2)](images/separate-channels/result_1000_0_1_summary_0_abstract.png)
+
+The `author` channel also proves difficult. In this case, the RGB method was better than the multi-channel method. It may be that we need to use a higher resolution input image.
+
+![Results for the 'author' channel (example 1)](images/separate-channels/result_1000_0_0_summary_1_author.png)
+
+![Results for the 'author' channel (example 2)](images/separate-channels/result_1000_0_1_summary_1_author.png)
 
 Combining all the channels together gives us a general overview. This image isn’t useful for further processing, however, as individual channels are required to identify separately tagged blocks.
 
-![Combined results for separate channel](images/results-combined-channels.png)
+![Combined results for separate channel (example 1)](images/separate-channels/result_1000_0_0_summary_combined.png)
+
+![Combined results for separate channel (example 2)](images/separate-channels/result_1000_0_1_summary_combined.png)
+
+What we might want to do, if we don't need the probabilities, is to select the colour with the highest probability. This is also where the `unknown` layer (in white) comes in handy as it should have the highest probability where no other class is annotated.
+
+![Highest probability for separate channel (example 1)](images/separate-channels/result_1000_0_0_summary_most_likely.png)
+
+![Highest probability for separate channel (example 2)](images/separate-channels/result_1000_0_1_summary_most_likely.png)
 
 ## Next Steps
 
