@@ -20,7 +20,7 @@ That is problem is typically referred to as 'semantic segmentation' (or sometime
 
 So far we have used the `PMC_sample_1943` dataset, containing one manuscript for each of the 1943 different journals in the dataset. A copy is available from the [GROBID End-to-end evaluation](https://grobid.readthedocs.io/en/latest/End-to-end-evaluation/).
 
-We have trained the model on about 600 of those manuscripts and tested the model on other manuscripts of the same dataset.
+We have trained the model on 900 of those manuscripts and tested the model on other manuscripts of the same dataset.
 
 These are PDFs from publishers, i.e. been through production, so are more structured already than author versions. Good to start training model on these as well-structured and we have the publisher’s XML. Ultimately, for pipeline to be useful for converting author PDFs, such as on preprint server, into XML for text mining, we will need to continue to train the model on author-submitted PDFs. These have more variety in their structure, plus the accompanying metadata are more variable. First, we need a good model from the best data we have (publisher side).
 
