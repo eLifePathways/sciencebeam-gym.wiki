@@ -107,14 +107,8 @@ What we might want to do, if we don't need the probabilities, is to select the c
 
 Some indicative results:
 
-<sub>
-
-method                 | Loss          | F1 abstract | F1 author | F1 keywords | F1 title | F1 paragraph | F1 micro | F1 macro
------------------------|---------------|:-----------:|:---------:|:-----------:|:--------:|:------------:|:--------:|:--------:
-pix2pix RGB            | L1 + PatchGAN |    0.945    |   0.605   |   0.702     |   0.889  |   0.908      |  0.914   |  0.810
-separate channels + L1 | L1 + PatchGAN |    0.946    |   0.916   |   0.577     |   0.973  |   0.953      |  0.947   |  0.873
-
-</sub>
+* [HTML](results/results.html)
+* [CSV](results/results.csv)
 
 The `F1` score for the pixel wise match as a unweighted multi class classification.
 
