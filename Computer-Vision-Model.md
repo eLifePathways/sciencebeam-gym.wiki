@@ -107,7 +107,7 @@ What we might want to do, if we don't need the probabilities, is to select the c
 
 Some indicative results:
 
-* [HTML](results/results.html)
+* [HTML](https://rawgit.com/wiki/elifesciences/sciencebeam-gym/results/results.html)
 * [CSV](results/results.csv)
 
 The `F1` score for the pixel wise match as a unweighted multi class classification.
