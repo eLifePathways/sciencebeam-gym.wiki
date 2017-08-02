@@ -103,11 +103,24 @@ What we might want to do, if we don't need the probabilities, is to select the c
 
 ![Highest probability for separate channel (example 2)](images/separate-channels/result_1000_0_1_summary_most_likely.png)
 
+## Quantitative Results
+
+Some indicative results:
+
+method                 | Loss          | F1 title | F1 abstract | F1 author
+-----------------------|---------------|:--------:|:-----------:|:---------:
+pix2pix RGB            | L1 + PatchGAN |   0.947  |    0.935    |   0.663
+separate channels + L1 | L1 + PatchGAN |   0.973  |    0.946    |   0.916
+
+The `F1` score for the pixel wise match as a unweighted multi class classification.
+
+Over `400` test samples.
+
+Note: The results are only indicative. More needs to be done to make those numbers reliable (e.g. multiple runs, etc.).
+
 ## Next Steps
 
 The model requires further adjustments to work better with the separate channels, as it is now a pixel classification task.
-
-We also need to measure the model quantitatively.
 
 ## Similar Work
 
