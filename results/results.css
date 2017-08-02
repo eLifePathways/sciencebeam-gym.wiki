@@ -1,0 +1,12 @@
+table, th, td {
+  border-collapse: collapse;
+  border: 1px solid black;
+}
+
+th, td {
+  padding: 5px;
+}
+
+.type_float {
+  text-align: right;
+}
