@@ -10,3 +10,12 @@ th, td {
 .type_float {
   text-align: right;
 }
+
+.is_max {
+  font-weight: bold;
+}
+
+.is_min {
+  font-weight: 100;
+  color: red;
+}

@@ -43,7 +43,24 @@ def collect_results_as_dict_for_folder(result_config):
 def collect_results_as_dict(results_config):
   return [collect_results_as_dict_for_folder(c) for c in results_config]
 
+def reduce_float_props(results, fn, keys):
+  d = dict()
+  for result in results:
+    for key in keys:
+      value = result.get(key)
+      if isinstance(value, float):
+        if key in d:
+          d[key] = fn(value, d[key])
+        else:
+          d[key] = value
+  return d
+
+def is_close(a, b, threshold=0.001):
+  return isinstance(a, float) and isinstance(b, float) and abs(a - b) <= threshold
+
 def format_html_table(results, fieldnames):
+  mins = reduce_float_props(results, min, fieldnames)
+  maxs = reduce_float_props(results, max, fieldnames)
   return '''
 <link rel="stylesheet" href="results.css">
 <table>
@@ -54,6 +71,10 @@ def format_html_table(results, fieldnames):
     {}
   </tbody>
 </table>
+<p>
+  Quantitative results: highest values in <span class="is_max">bold</span>;
+    lowest in <span class="is_min">red</span>
+</p>
   '''.strip().format(
     '<tr>{}</tr>'.format(
       ''.join([
@@ -64,9 +85,11 @@ def format_html_table(results, fieldnames):
     '\n'.join([
       '<tr>{}</tr>'.format(
         ''.join([
-          '<td class="{} {}">{}</td>'.format(
+          '<td class="{} {} {} {}">{}</td>'.format(
             k,
             'type_{}'.format(type(result.get(k)).__name__),
+            'is_max' if is_close(result.get(k), maxs.get(k)) else '',
+            'is_min' if is_close(result.get(k), mins.get(k)) else '',
             result.get(k) or ''
           )
           for k in fieldnames
