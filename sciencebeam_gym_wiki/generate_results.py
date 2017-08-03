@@ -87,6 +87,11 @@ def main():
     'base_loss': 'L1',
     'gen_loss': 'PatchGAN',
     'folder': 'separate-channels'
+  }, {
+    'method': 'separate channels',
+    'base_loss': 'softmax + cross entropy',
+    'gen_loss': 'PatchGAN',
+    'folder': 'separate-channels-ce'
   }]
   fieldnames = [
     'method', 'base_loss', 'gen_loss',

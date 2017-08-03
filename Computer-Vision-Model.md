@@ -103,6 +103,14 @@ What we might want to do, if we don't need the probabilities, is to select the c
 
 ![Highest probability for separate channel (example 2)](images/separate-channels/result_1000_0_1_summary_most_likely.png)
 
+At this point the output became distinct classes and the problem should be treated as a (multiclass classification)[https://en.wikipedia.org/wiki/Multiclass_classification]. The default loss used so far has been L1. We are going to use softmax + cross entropy.
+
+![Highest probability for separate channel (example 1)](images/separate-channels-ce/result_1000_0_0_summary_most_likely.png)
+
+![Highest probability for separate channel (example 2)](images/separate-channels-ce/result_1000_0_1_summary_most_likely.png)
+
+Visually the improvement may not be clear. The quantitative scores are noticably better though.
+
 ## Quantitative Results
 
 Some indicative results:
