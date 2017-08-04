@@ -9,8 +9,7 @@ For the computer vision task, we've prepared an image of the PDF page, as well a
 From the input (image of PDF page):
 
 ![Example Input](images/example-input.png)
-
-This image is a derivative of and attributed to [Schneemann, I.; Wiese, J.; Kunz, A.L.; Imhoff, J.F. Genetic Approach for the Fast Discovery of Phenazine Producing Bacteria. Mar. Drugs 2011, 9, 772-789](http://europepmc.org/articles/PMC3111181), and used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+<br/><sub>This image is a derivative of and attributed to [Schneemann, I.; Wiese, J.; Kunz, A.L.; Imhoff, J.F. Genetic Approach for the Fast Discovery of Phenazine Producing Bacteria. Mar. Drugs 2011, 9, 772-789](http://europepmc.org/articles/PMC3111181), and used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
 
 We expect the model to learn the 'annotated' image:
 
@@ -35,13 +34,11 @@ The model is currently based on the [pix2pix](https://phillipi.github.io/pix2pix
 Treating the annotation as a regular RGB image, we already get fairly good results on first samples:
 
 ![Training computer vision to predict PDF annotation using RGB images (example 1)](images/rgb/result_1000_0_0_summary_output.png)
-
-This image is a derivative of and attributed to [Yang D, Winslow KL, Nguyen K, Duffy D, Freeman M, Al-Shawaf T. Comparison of selected cryoprotective agents to stabilize meiotic spindles of human oocytes during cooling. Journal of Experimental & Clinical Assisted Reproduction. 2010;7:4](http://europepmc.org/articles/PMC2951752/), and used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+<br/><sub>This image is a derivative of and attributed to [Yang D, Winslow KL, Nguyen K, Duffy D, Freeman M, Al-Shawaf T. Comparison of selected cryoprotective agents to stabilize meiotic spindles of human oocytes during cooling. Journal of Experimental & Clinical Assisted Reproduction. 2010;7:4](http://europepmc.org/articles/PMC2951752/), and used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).</sub>
 
 
 ![Training computer vision to predict PDF annotation using RGB images (example 2)](images/rgb/result_1000_0_1_summary_output.png)
-
-This image is a derivative of and attributed to [Schneemann, I.; Wiese, J.; Kunz, A.L.; Imhoff, J.F. Genetic Approach for the Fast Discovery of Phenazine Producing Bacteria. Mar. Drugs 2011, 9, 772-789](http://europepmc.org/articles/PMC3111181), and used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+<br/><sub>This image is a derivative of and attributed to [Schneemann, I.; Wiese, J.; Kunz, A.L.; Imhoff, J.F. Genetic Approach for the Fast Discovery of Phenazine Producing Bacteria. Mar. Drugs 2011, 9, 772-789](http://europepmc.org/articles/PMC3111181), and used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
 
 The results are not perfect but still promising. In the first example it learned to annotate `paragraphs` (purple) that were incorrectly absent from the test annotation. 
 
