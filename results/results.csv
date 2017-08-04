@@ -2,3 +2,6 @@ method,base_loss,gen_loss,F1_abstract,F1_author,F1_keywords,F1_title,F1_paragrap
 pix2pix RGB,L1,PatchGAN,0.945,0.605,0.702,0.889,0.909,0.914,0.81
 separate channels,L1,PatchGAN,0.946,0.916,0.577,0.973,0.953,0.947,0.873
 separate channels,softmax + cross entropy,PatchGAN,0.951,0.932,0.839,0.977,0.955,0.952,0.931
+separate channels,softmax + cross entropy,PatchGAN / separate channels,0.955,0.922,0.839,0.973,0.958,0.954,0.929
+separate channels,softmax + cross entropy,PatchGAN / separate discriminators,0.955,0.93,0.825,0.975,0.958,0.954,0.929
+separate channels,softmax + cross entropy,none,0.96,0.922,0.826,0.976,0.964,0.96,0.93

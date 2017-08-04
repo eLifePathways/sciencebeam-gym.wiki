@@ -111,6 +111,32 @@ At this point the output became distinct classes and the problem should be treat
 
 Visually the improvement may not be clear. The quantitative scores are noticably better though.
 
+## Other Experiments
+
+One extention to the previous steps is to make to have separate discriminator outputs per channel. That can for example be achieved by creating separate discriminators per channel.
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-sep-discriminators/result_1000_0_0_summary_most_likely.png)
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-sep-discriminators/result_1000_0_1_summary_most_likely.png)
+
+Quantitative the results are not much different. The computation became significant more expensive (in terms of memory and time - it took about 3x as long to train). That approach will get more expensive the more classes we train.
+
+We also tried a using multiple discriminators with shared weights but multiple output channels. Not surprisingly with very similar quantitative results but less expensive (it took about 2x as long to train).
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-sep-discrim-channels/result_1000_0_0_summary_most_likely.png)
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-sep-discrim-channels/result_1000_0_1_summary_most_likely.png)
+
+Another alternative would be to use a discriminator with the channel as a conditional. But other than efficiency it would unlikely improve the results.
+
+We also contrasted it with the no discriminator at all (i.e. not using GAN).
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-no-gan/result_1000_0_0_summary_most_likely.png)
+
+![Highest probability for separate channels with separate discriminators (example 1)](images/separate-channels-ce-no-gan/result_1000_0_1_summary_most_likely.png)
+
+The results are quantitatively also very similar, which seem to indicate that we don't benefit much from the GAN architecture in this case. Which would be consistent with the original [pix2pix](https://phillipi.github.io/pix2pix/) paper. But a similar approach had been found to improve the result in more recent work ([SegAN](https://arxiv.org/abs/1706.01805) and [Semi and Weakly Supervised GAN](https://arxiv.org/abs/1703.09695)).
+
 ## Quantitative Results
 
 Some indicative results:
@@ -134,7 +160,19 @@ Note: The results are only indicative. More needs to be done to make those numbe
 
 ## Next Steps
 
-The model requires further adjustments to work better with the separate channels, as it is now a pixel classification task.
+Improve the model further, some ideas:
+
+* allow model to use the structure / hierachy:
+  * the model already has access to the hierachy but may be limited
+  * add extra layer(s) or CRF
+* explore semi-supervised GAN architecture:
+  * currently the generator is the main output, improved by the discriminator
+  * explore the use of a GAN architecture that learns to generates training data
+* explore other ways to generate training data
+* explore reinforcement learning?
+* allow the model to learn for longer (currently it has been limited to 1000 steps)
+
+(some of those suggestions were made at a recent TensorFlow Meetup)
 
 ## Similar Work
 

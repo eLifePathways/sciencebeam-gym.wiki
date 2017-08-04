@@ -115,6 +115,21 @@ def main():
     'base_loss': 'softmax + cross entropy',
     'gen_loss': 'PatchGAN',
     'folder': 'separate-channels-ce'
+  }, {
+    'method': 'separate channels',
+    'base_loss': 'softmax + cross entropy',
+    'gen_loss': 'PatchGAN / separate channels',
+    'folder': 'separate-channels-ce-sep-discrim-channels'
+  }, {
+    'method': 'separate channels',
+    'base_loss': 'softmax + cross entropy',
+    'gen_loss': 'PatchGAN / separate discriminators',
+    'folder': 'separate-channels-ce-sep-discriminators'
+  }, {
+    'method': 'separate channels',
+    'base_loss': 'softmax + cross entropy',
+    'gen_loss': 'none',
+    'folder': 'separate-channels-ce-no-gan'
   }]
   fieldnames = [
     'method', 'base_loss', 'gen_loss',
